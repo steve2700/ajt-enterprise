@@ -60,7 +60,7 @@ const services = [
 ]
 
 // Gauteng & Limpopo coverage. Add a slug to builtAreaSlugs the moment its
-// dedicated page goes live — nothing else needs to change.
+// dedicated page goes live, nothing else needs to change.
 const areaRegions = [
   {
     region: 'Gauteng',
@@ -87,7 +87,7 @@ const areaRegions = [
     ],
   },
 ]
-const builtAreaSlugs = new Set<string>([]) // none live yet — all render as plain labels
+const builtAreaSlugs = new Set<string>([]) // none live yet, all render as plain labels
 
 const trustPillars = [
   {
@@ -333,7 +333,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          SERVICES — a real photo on every card
+          SERVICES, a real photo on every card
       ═══════════════════════════════════════════════════════════════ */}
       <section className="py-20 md:py-28 bg-white" aria-labelledby="services-heading">
         <div className="max-w-6xl mx-auto px-6">
@@ -365,7 +365,7 @@ export default function HomePage() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={service.image}
-                    alt={`${service.label} by AJT Enterprise — Gauteng & Limpopo`}
+                    alt={`${service.label} by AJT Enterprise, Gauteng & Limpopo`}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -417,7 +417,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          WHY CHOOSE US — dark, numbered reasons + image
+          WHY CHOOSE US, dark, numbered reasons + image
       ═══════════════════════════════════════════════════════════════ */}
       <section style={{ background: BG }} aria-labelledby="why-us-heading">
         <div className="max-w-6xl mx-auto px-6">
@@ -491,7 +491,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          AREAS — Gauteng & Limpopo
+          AREAS, Gauteng & Limpopo
       ═══════════════════════════════════════════════════════════════ */}
       <section className="py-20 md:py-28 bg-[#f5f4f0]" aria-labelledby="areas-heading">
         <div className="max-w-6xl mx-auto px-6">
@@ -517,7 +517,7 @@ export default function HomePage() {
                       <li key={area.slug}>
                         {isBuilt ? (
                           <Link
-                            href={`/${group.region.toLowerCase()}-${area.slug}`}
+                            href={`/shadeport-${area.slug}`}
                             className="flex items-center justify-between text-sm font-medium text-[#1a1a1a]/65 hover:text-[#1a1a1a] transition-colors group/item"
                           >
                             {area.name}
@@ -544,7 +544,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          QUOTE CTA — full-width impact
+          QUOTE CTA, full-width impact
       ═══════════════════════════════════════════════════════════════ */}
       <section className="relative text-white overflow-hidden" style={{ background: RED }} aria-label="Get a free quote callout">
         <div
@@ -647,7 +647,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          FAQ — accordion + sticky left
+          FAQ, accordion + sticky left
       ═══════════════════════════════════════════════════════════════ */}
       <section className="py-20 md:py-28 bg-[#f5f4f0]" aria-labelledby="faq-heading">
         <div className="max-w-6xl mx-auto px-6">

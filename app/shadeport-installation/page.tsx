@@ -19,7 +19,7 @@ const PHONE_TEL = '0658677363'
 export const metadata: Metadata = {
   title: 'Shadeport Installation Gauteng & Limpopo | AJT Enterprise',
   description:
-    'Professional shadeport installation across Gauteng & Limpopo. Custom-built, weatherproof shadeports for homes and businesses, installed by certified fitters. Free written quote — call 065 867 7363.',
+    'Professional shadeport installation across Gauteng & Limpopo. Custom-built, weatherproof shadeports for homes and businesses, installed by certified fitters. Free written quote, call 065 867 7363.',
   keywords: [
     'shadeport installation Gauteng',
     'shadeport installation Limpopo',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: 'AJT Enterprise',
     title: 'Shadeport Installation Gauteng & Limpopo | AJT Enterprise',
     description:
-      'Custom-built, weatherproof shadeport installation for homes and businesses across Gauteng & Limpopo. Free written quote — call 065 867 7363.',
+      'Custom-built, weatherproof shadeport installation for homes and businesses across Gauteng & Limpopo. Free written quote, call 065 867 7363.',
     images: [{ url: '/images/shadeport-installation.png', width: 1200, height: 900, alt: 'Shadeport installation by AJT Enterprise', type: 'image/png' }],
   },
   twitter: {
@@ -59,7 +59,7 @@ const faqs = [
   {
     question: 'How much does a shadeport installation cost?',
     answer:
-      'The cost depends on the size, span and finish of the structure, and on site access. Because every shadeport is built to spec, we give you a clear written quote before any work begins — no hidden fees and no surprises on the invoice. Call 065 867 7363 for a free, no-obligation quote.',
+      'The cost depends on the size, span and finish of the structure, and on site access. Because every shadeport is built to spec, we give you a clear written quote before any work begins, with no hidden fees and no surprises on the invoice. Call 065 867 7363 for a free, no-obligation quote.',
   },
   {
     question: 'How long does it take to install a shadeport?',
@@ -74,19 +74,19 @@ const faqs = [
   {
     question: 'Are your shadeports built to handle our weather?',
     answer:
-      'Every structure is engineered and anchored for local conditions — harsh sun, strong wind and summer storms. We use quality frames and cladding rated for South African weather, not a generic import build.',
+      'Every structure is engineered and anchored for local conditions, including harsh sun, strong wind and summer storms. We use quality frames and cladding rated for South African weather, not a generic import build.',
   },
   {
     question: 'Which areas do you cover for shadeport installation?',
     answer:
-      'We install shadeports across Gauteng — including Johannesburg, Pretoria, Sandton, Centurion, Midrand, Randburg, Roodepoort and Vereeniging — and across Limpopo, including Polokwane, Tzaneen, Mokopane, Thohoyandou, Lephalale and Bela-Bela.',
+      'We install shadeports across Gauteng, including Johannesburg, Pretoria, Sandton, Centurion, Midrand, Randburg, Roodepoort and Vereeniging, and across Limpopo, including Polokwane, Tzaneen, Mokopane, Thohoyandou, Lephalale and Bela-Bela.',
   },
 ]
 
 const benefits = [
   {
     title: 'Custom-Built To Your Space',
-    body: 'Every shadeport is measured and built to fit your driveway, patio or parking area exactly — never a one-size-fits-all kit.',
+    body: 'Every shadeport is measured and built to fit your driveway, patio or parking area exactly, never a one-size-fits-all kit.',
   },
   {
     title: 'Weatherproof Engineering',
@@ -117,8 +117,19 @@ const structureTypes = [
 ]
 
 const areas = [
-  'Johannesburg', 'Pretoria', 'Sandton', 'Centurion', 'Midrand', 'Randburg', 'Roodepoort', 'Vereeniging',
-  'Polokwane', 'Tzaneen', 'Mokopane', 'Thohoyandou', 'Lephalale', 'Bela-Bela',
+  { name: 'Johannesburg', slug: 'johannesburg' }, { name: 'Pretoria', slug: 'pretoria' },
+  { name: 'Sandton', slug: 'sandton' }, { name: 'Centurion', slug: 'centurion' },
+  { name: 'Midrand', slug: 'midrand' }, { name: 'Randburg', slug: 'randburg' },
+  { name: 'Roodepoort', slug: 'roodepoort' }, { name: 'Vereeniging', slug: 'vereeniging' },
+  { name: 'Polokwane', slug: 'polokwane' }, { name: 'Tzaneen', slug: 'tzaneen' },
+  { name: 'Mokopane', slug: 'mokopane' }, { name: 'Thohoyandou', slug: 'thohoyandou' },
+  { name: 'Lephalale', slug: 'lephalale' }, { name: 'Bela-Bela', slug: 'bela-bela' },
+]
+
+const relatedServices = [
+  { href: '/cantilever-shadeports', label: 'Cantilever Shadeports', desc: 'No centre poles, clean sightlines' },
+  { href: '/carports', label: 'Carports', desc: 'Custom single & double shelters' },
+  { href: '/parking-bay-shadeports', label: 'Parking Bay Shadeports', desc: 'Commercial & residential cover' },
 ]
 
 const serviceSchema = {
@@ -220,7 +231,7 @@ export default function ShadeportInstallationPage() {
             </h1>
             <p className="text-white/65 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
               Weatherproof shadeports, built to spec and professionally installed at your home
-              or business — engineered to handle Gauteng and Limpopo&apos;s sun, wind and summer storms.
+              or business, engineered to handle Gauteng and Limpopo&apos;s sun, wind and summer storms.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
@@ -268,15 +279,15 @@ export default function ShadeportInstallationPage() {
               </h2>
               <div className="w-12 h-0.5 mb-6" style={{ background: GOLD }} />
               <p className="text-[#1a1a1a]/70 text-base md:text-lg leading-relaxed mb-5">
-                A shadeport should protect your vehicles and outdoor spaces for years — not sag,
+                A shadeport should protect your vehicles and outdoor spaces for years, not sag,
                 rust or blow loose after the first big storm. That&apos;s why every AJT Enterprise
                 shadeport is custom-measured, built with weather-rated materials and installed by
                 a certified team that treats your property with care.
               </p>
               <p className="text-[#1a1a1a]/70 text-base md:text-lg leading-relaxed">
                 From a single driveway cover to full commercial parking, we handle the entire
-                process — site visit, design, manufacture and installation — as one dependable team
-                across Gauteng and Limpopo.
+                process, from site visit to design, manufacture and installation, as one dependable
+                team across Gauteng and Limpopo.
               </p>
             </div>
 
@@ -394,11 +405,44 @@ export default function ShadeportInstallationPage() {
           </h2>
           <ul className="flex flex-wrap gap-2.5">
             {areas.map((area) => (
-              <li key={area} className="px-4 py-2 rounded-full border border-[#1a1a1a]/10 text-sm text-[#1a1a1a]/70 bg-[#f5f4f0]">
-                {area}
+              <li key={area.slug}>
+                <Link
+                  href={`/shadeport-${area.slug}`}
+                  className="inline-block px-4 py-2 rounded-full border border-[#1a1a1a]/10 text-sm text-[#1a1a1a]/70 bg-[#f5f4f0] hover:border-[#dcb068]/60 hover:text-[#8a6535] transition-colors"
+                >
+                  {area.name}
+                </Link>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ═══════════════ RELATED SERVICES ═══════════════ */}
+      <section className="py-16 md:py-20" style={{ background: '#f5f4f0' }} aria-labelledby="related-heading">
+        <div className="max-w-6xl mx-auto px-6">
+          <p className="text-[11px] font-bold tracking-[0.35em] uppercase mb-3" style={{ color: GOLD_DARK }}>Also Consider</p>
+          <h2 id="related-heading" className="text-2xl md:text-3xl font-black leading-tight mb-8 max-w-xl" style={{ color: INK }}>
+            Related Services
+          </h2>
+          <div className="grid sm:grid-cols-3 gap-5">
+            {relatedServices.map((s) => (
+              <Link
+                key={s.href}
+                href={s.href}
+                className="group p-6 rounded-xl bg-white border border-[#1a1a1a]/[0.08] hover:shadow-lg transition-shadow flex flex-col"
+              >
+                <h3 className="font-bold text-base mb-1" style={{ color: INK }}>{s.label}</h3>
+                <p className="text-[#1a1a1a]/50 text-sm leading-relaxed mb-4">{s.desc}</p>
+                <span className="mt-auto inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide" style={{ color: GOLD_DARK }}>
+                  Learn more
+                  <svg width="10" height="10" viewBox="0 0 14 14" fill="none" className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                    <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

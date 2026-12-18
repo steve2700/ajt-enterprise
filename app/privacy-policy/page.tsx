@@ -1,183 +1,751 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Breadcrumbs from '@/components/breadcrumbs'
+import { Breadcrumbs } from '@/components/breadcrumbs'
+
+const GOLD = '#dcb068'
+const GOLD_DARK = '#8a6535'
+const RED = '#b8161d'
+const RED_LIGHT = '#fc4d53'
+const BG = '#0d0705'
+const INK = '#1a1a1a'
+
+const PHONE_DISPLAY = '065 867 7363'
+const PHONE_TEL = '0658677363'
+const EMAIL = 'Info@ajtenterprise.co.za'
+const WEBSITE = 'https://www.ajtenterprise.co.za'
+const PRIVACY_URL = `${WEBSITE}/privacy-policy`
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Madimetsa Logistics',
+  title: 'Privacy Policy | AJT Enterprise',
   description:
-    'Privacy policy for Madimetsa Logistics. Learn how we collect, use and protect your personal information under POPIA.',
-  robots: { index: true, follow: true },
+    'Privacy Policy for AJT Enterprise. Learn how we collect, use, store and protect personal information in accordance with South African privacy law and POPIA.',
+  robots: {
+    index: true,
+    follow: true,
+  },
   alternates: {
-    canonical: 'https://www.madimetsalogistics.co.za/privacy-policy',
+    canonical: PRIVACY_URL,
+  },
+  openGraph: {
+    title: 'Privacy Policy | AJT Enterprise',
+    description:
+      'Privacy Policy for AJT Enterprise covering the collection, use, storage and protection of personal information.',
+    url: PRIVACY_URL,
+    siteName: 'AJT Enterprise',
+    type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'AJT Enterprise Shadeports and Carports',
+      },
+    ],
   },
 }
 
 const sections = [
   {
-    heading: '1. Who We Are',
-    body: `Madimetsa Logistics ("we", "us", "our") is a freight transport, warehousing and logistics business based in Gauteng and operating across South Africa. Our contact details are:
-
-Phone: 072 308 9983
-Email: info@madimetsalogistics.co.za
-Website: www.madimetsalogistics.co.za`,
+    number: '01',
+    title: 'Who We Are',
+    content: (
+      <>
+        <p>
+          AJT Enterprise is a South African business providing shadeport and
+          carport solutions, including installation, repairs, maintenance and
+          related services.
+        </p>
+        <p>
+          This Privacy Policy explains how AJT Enterprise collects, uses,
+          stores, protects and handles personal information when you visit our
+          website, contact us, request a quotation or communicate with us about
+          our services.
+        </p>
+      </>
+    ),
   },
   {
-    heading: '2. Information We Collect',
-    body: `We collect personal information only when you voluntarily provide it to us. This includes:
-
-— Name and surname, when you submit a contact or quote request form
-— Phone number and email address, for the purpose of responding to your enquiry
-— Business name and address, when arranging a callout or service visit
-— General location information, to determine whether we service your area
-
-We do not collect sensitive personal information such as identity numbers, financial account details, or health information.`,
+    number: '02',
+    title: 'Our Commitment to Privacy',
+    content: (
+      <>
+        <p>
+          AJT Enterprise respects the privacy of individuals and is committed
+          to handling personal information responsibly.
+        </p>
+        <p>
+          We aim to process personal information in accordance with applicable
+          South African privacy requirements, including the Protection of
+          Personal Information Act 4 of 2013, commonly known as POPIA.
+        </p>
+        <p>
+          We only seek to collect information that is reasonably necessary for
+          legitimate business purposes and for providing our services.
+        </p>
+      </>
+    ),
   },
   {
-    heading: '3. How We Use Your Information',
-    body: `We use the information you provide solely for the following purposes:
-
-— To respond to your service enquiry or quote request
-— To schedule and carry out freight transport, warehousing or logistics services
-— To send you service reminders if you are on a maintenance plan (only with your consent)
-— To improve the quality of our services
-
-We do not sell, rent or share your personal information with third parties for marketing purposes.`,
+    number: '03',
+    title: 'Personal Information We May Collect',
+    content: (
+      <>
+        <p>
+          Depending on how you interact with AJT Enterprise, we may collect
+          information such as your name, telephone number, email address,
+          location, service requirements and information you provide when
+          describing a shadeport or carport project.
+        </p>
+        <p>
+          We may also receive information contained in messages, quotation
+          requests, correspondence or other communications that you choose to
+          send to us.
+        </p>
+        <p>
+          We do not intentionally request personal information that is not
+          reasonably required for the purpose for which it is collected.
+        </p>
+      </>
+    ),
   },
   {
-    heading: '4. Legal Basis for Processing (POPIA)',
-    body: `We process your personal information in accordance with the Protection of Personal Information Act, 4 of 2013 (POPIA). Our lawful grounds for processing are:
-
-— Contractual necessity: to perform services you have requested
-— Legitimate interest: to respond to enquiries and manage our business operations
-— Consent: where you have opted in to service reminders or communications
-
-You have the right to withdraw consent at any time by contacting us.`,
+    number: '04',
+    title: 'Information You Provide to Us',
+    content: (
+      <>
+        <p>
+          When you submit an enquiry through our website or contact AJT
+          Enterprise directly, you may voluntarily provide information such as
+          your name, phone number, email address, location and details about
+          the work you require.
+        </p>
+        <p>
+          You are responsible for ensuring that information you provide to us
+          is accurate and that you have the right to provide any information
+          relating to another person.
+        </p>
+      </>
+    ),
   },
   {
-    heading: '5. How We Store and Protect Your Information',
-    body: `Your information is stored securely and accessed only by authorised staff who need it to carry out their duties. We take reasonable technical and organisational measures to protect your data against loss, unauthorised access, alteration or disclosure.
+    number: '05',
+    title: 'How We Use Personal Information',
+    content: (
+      <>
+        <p>AJT Enterprise may use personal information to:</p>
 
-We retain your personal information for as long as is necessary to provide our services and meet our legal obligations, after which it is securely deleted.`,
+        <ul className="space-y-3">
+          <li>Respond to enquiries and requests for information.</li>
+          <li>Prepare and provide quotations.</li>
+          <li>Understand your shadeport or carport requirements.</li>
+          <li>Arrange consultations, measurements or site related discussions.</li>
+          <li>Provide requested services.</li>
+          <li>Communicate with you about your enquiry or project.</li>
+          <li>Maintain appropriate business records.</li>
+          <li>Improve our website, services and customer experience.</li>
+          <li>Protect our website, business and users against misuse or security threats.</li>
+          <li>Meet legal or regulatory obligations where applicable.</li>
+        </ul>
+      </>
+    ),
   },
   {
-    heading: '6. Cookies and Website Analytics',
-    body: `Our website may use cookies and analytics tools (such as Google Analytics) to understand how visitors use the site. This data is aggregated and anonymised — it does not identify you personally.
-
-You can disable cookies in your browser settings at any time. Doing so will not affect your ability to use our website.`,
+    number: '06',
+    title: 'Lawful Processing Under POPIA',
+    content: (
+      <>
+        <p>
+          Personal information is processed for specific and legitimate
+          purposes connected with our business activities.
+        </p>
+        <p>
+          Depending on the circumstances, processing may be based on your
+          consent, the performance of a service or agreement, a legitimate
+          business purpose, compliance with a legal obligation or another
+          lawful basis recognised under applicable law.
+        </p>
+        <p>
+          We aim to apply appropriate principles of accountability, purpose
+          limitation, information quality, openness, security and data subject
+          participation when processing personal information.
+        </p>
+      </>
+    ),
   },
   {
-    heading: '7. Third-Party Links',
-    body: `Our website may contain links to third-party websites. We are not responsible for the privacy practices or content of those sites. We encourage you to read their privacy policies before providing any personal information.`,
+    number: '07',
+    title: 'Direct Marketing',
+    content: (
+      <>
+        <p>
+          AJT Enterprise may communicate with existing or prospective customers
+          about our services where permitted by applicable law.
+        </p>
+        <p>
+          Where consent is required for direct electronic marketing, we will
+          seek that consent before sending the relevant marketing
+          communications.
+        </p>
+        <p>
+          You may request that we stop sending marketing communications to you.
+          We will take reasonable steps to respect such requests.
+        </p>
+      </>
+    ),
   },
   {
-    heading: '8. Your Rights Under POPIA',
-    body: `You have the right to:
-
-— Request access to the personal information we hold about you
-— Request correction of inaccurate or incomplete information
-— Request deletion of your personal information (subject to legal retention obligations)
-— Object to the processing of your personal information
-— Lodge a complaint with the Information Regulator of South Africa
-
-To exercise any of these rights, contact us at info@madimetsalogistics.co.za or call 072 308 9983.`,
+    number: '08',
+    title: 'Sharing Personal Information',
+    content: (
+      <>
+        <p>
+          AJT Enterprise does not sell your personal information.
+        </p>
+        <p>
+          We may disclose personal information where reasonably necessary to
+          provide a service, operate our business, respond to your request,
+          comply with a legal obligation, protect our rights or protect the
+          security of our website and users.
+        </p>
+        <p>
+          Where external service providers process information on our behalf,
+          we aim to use appropriate providers and take reasonable steps to
+          ensure that personal information is handled appropriately.
+        </p>
+      </>
+    ),
   },
   {
-    heading: '9. Contact the Information Regulator',
-    body: `If you believe we have handled your personal information unlawfully, you may contact the Information Regulator of South Africa:
-
-Website: www.inforegulator.org.za
-Email: inforeg@justice.gov.za`,
+    number: '09',
+    title: 'Information Security',
+    content: (
+      <>
+        <p>
+          AJT Enterprise takes reasonable steps to protect personal information
+          against unauthorised access, loss, misuse, alteration, disclosure or
+          destruction.
+        </p>
+        <p>
+          Security measures may include appropriate technical and organisational
+          safeguards, access controls and secure handling procedures.
+        </p>
+        <p>
+          No website, electronic communication system or method of storing
+          information can be guaranteed to be completely secure. We therefore
+          encourage you to take reasonable care when sending personal
+          information online.
+        </p>
+      </>
+    ),
   },
   {
-    heading: '10. Changes to This Policy',
-    body: `We may update this privacy policy from time to time. The most current version will always be available on this page with the date it was last updated. Continued use of our website after any changes constitutes acceptance of the updated policy.`,
+    number: '10',
+    title: 'How Long We Keep Personal Information',
+    content: (
+      <>
+        <p>
+          We retain personal information only for as long as reasonably
+          necessary for the purposes for which it was collected, to provide
+          services, maintain appropriate business records, resolve disputes,
+          comply with legal obligations or protect our legitimate interests.
+        </p>
+        <p>
+          When information is no longer reasonably required, we aim to securely
+          delete, destroy or anonymise it where appropriate.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '11',
+    title: 'Website Forms and Enquiries',
+    content: (
+      <>
+        <p>
+          Information submitted through forms on the AJT Enterprise website is
+          used to respond to the enquiry and understand the requested service.
+        </p>
+        <p>
+          Depending on the form, this may include your name, telephone number,
+          email address, location, requested service and project details.
+        </p>
+        <p>
+          Please do not submit confidential information that is not necessary
+          for your enquiry.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '12',
+    title: 'Cookies and Website Technologies',
+    content: (
+      <>
+        <p>
+          Our website may use cookies or similar technologies where required
+          for website functionality, security, performance, preferences or
+          other legitimate website purposes.
+        </p>
+        <p>
+          Some technologies may collect limited technical information such as
+          browser type, device information, approximate usage information or
+          pages visited.
+        </p>
+        <p>
+          If we introduce additional analytics, advertising or tracking
+          technologies that materially affect how personal information is
+          processed, this Privacy Policy may be updated to reflect that
+          processing.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '13',
+    title: 'Third Party Websites and Services',
+    content: (
+      <>
+        <p>
+          Our website may contain links to websites or services operated by
+          third parties.
+        </p>
+        <p>
+          AJT Enterprise is not responsible for the privacy practices,
+          security or content of third party websites. We recommend reviewing
+          the privacy policy of any external website before providing personal
+          information.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '14',
+    title: 'Children',
+    content: (
+      <>
+        <p>
+          Our services and website are intended for general customers and
+          businesses. We do not intentionally seek to collect personal
+          information from children where such collection is not permitted by
+          applicable law.
+        </p>
+        <p>
+          If you believe that a child has provided personal information to us
+          without appropriate permission, please contact us so that we can
+          consider the appropriate action.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '15',
+    title: 'Your Rights Under POPIA',
+    content: (
+      <>
+        <p>
+          Subject to applicable law and any lawful limitations, you may have
+          rights relating to your personal information, including the right to:
+        </p>
+
+        <ul className="space-y-3">
+          <li>Request confirmation that we hold personal information about you.</li>
+          <li>Request access to personal information we hold about you.</li>
+          <li>Request correction or updating of inaccurate or incomplete information.</li>
+          <li>Request deletion of information where there is a lawful basis for doing so.</li>
+          <li>Object to certain forms of processing where permitted by law.</li>
+          <li>Object to direct marketing communications.</li>
+          <li>Withdraw consent where processing is based on consent, subject to applicable limitations.</li>
+          <li>Complain to the Information Regulator where you believe your rights have been infringed.</li>
+        </ul>
+
+        <p>
+          These rights are subject to applicable legal requirements and may not
+          apply in every circumstance.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '16',
+    title: 'How to Exercise Your Rights',
+    content: (
+      <>
+        <p>
+          To make a privacy request or ask a question about your personal
+          information, contact AJT Enterprise using the contact details provided
+          at the end of this Privacy Policy.
+        </p>
+        <p>
+          To help us deal with your request efficiently, please provide enough
+          information for us to understand your request and identify the
+          relevant information or interaction.
+        </p>
+        <p>
+          We may need to verify your identity before providing access to
+          personal information or making certain changes.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '17',
+    title: 'Accuracy of Personal Information',
+    content: (
+      <>
+        <p>
+          We aim to keep personal information reasonably accurate, complete and
+          up to date for the purposes for which it is used.
+        </p>
+        <p>
+          If your information changes or you believe that information we hold
+          about you is inaccurate, please contact us so that we can consider
+          the appropriate correction.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '18',
+    title: 'International Transfers',
+    content: (
+      <>
+        <p>
+          Some technical service providers used by modern websites may process
+          information outside South Africa.
+        </p>
+        <p>
+          If AJT Enterprise uses a service that involves transferring personal
+          information outside South Africa, we aim to ensure that the transfer
+          is handled in accordance with applicable legal requirements and
+          appropriate safeguards.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '19',
+    title: 'Security Compromises',
+    content: (
+      <>
+        <p>
+          If AJT Enterprise becomes aware of a security compromise involving
+          personal information and applicable law requires notification, we will
+          take reasonable steps to investigate the incident and follow the
+          applicable notification requirements.
+        </p>
+        <p>
+          Where required, affected individuals and the appropriate regulatory
+          authority may be notified in accordance with applicable law.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '20',
+    title: 'Complaints',
+    content: (
+      <>
+        <p>
+          If you have a concern about how AJT Enterprise handles your personal
+          information, we encourage you to contact us first so that we have an
+          opportunity to investigate and address your concern.
+        </p>
+        <p>
+          You may also have the right to lodge a complaint with the South
+          African Information Regulator.
+        </p>
+
+        <div className="mt-6 rounded-sm border border-black/[0.08] bg-black/[0.025] p-5">
+          <p className="font-semibold text-black">
+            Information Regulator
+          </p>
+          <p className="mt-2 text-sm leading-7 text-black/65">
+            South Africa
+          </p>
+          <p className="text-sm leading-7 text-black/65">
+            Telephone: 010 023 5200
+          </p>
+          <p className="text-sm leading-7 text-black/65">
+            Email: enquiries@inforegulator.org.za
+          </p>
+        </div>
+      </>
+    ),
+  },
+  {
+    number: '21',
+    title: 'Changes to This Privacy Policy',
+    content: (
+      <>
+        <p>
+          AJT Enterprise may update this Privacy Policy from time to time to
+          reflect changes to our services, website, technology, business
+          practices or applicable legal requirements.
+        </p>
+        <p>
+          When we make changes, the updated version will be published on this
+          page with the revised effective date where appropriate.
+        </p>
+        <p>
+          We encourage visitors to review this page periodically to remain
+          informed about how personal information is handled.
+        </p>
+      </>
+    ),
+  },
+  {
+    number: '22',
+    title: 'Contact AJT Enterprise About Privacy',
+    content: (
+      <>
+        <p>
+          If you have a question about this Privacy Policy, want to exercise a
+          privacy right or need to contact AJT Enterprise about personal
+          information, please use the contact details below.
+        </p>
+
+        <div className="mt-6 overflow-hidden rounded-sm border border-black/[0.08] bg-white">
+          <div
+            className="h-1"
+            style={{
+              background: `linear-gradient(90deg, ${GOLD}, ${RED})`,
+            }}
+          />
+
+          <div className="p-6 sm:p-8">
+            <p className="text-xl font-bold text-black">
+              AJT Enterprise
+            </p>
+
+            <p className="mt-2 text-sm leading-7 text-black/65">
+              Shadeports and carports
+            </p>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <a
+                href={`tel:${PHONE_TEL}`}
+                className="inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
+                style={{
+                  background: `linear-gradient(135deg, ${RED_LIGHT}, ${RED})`,
+                }}
+              >
+                Call {PHONE_DISPLAY}
+              </a>
+
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-flex items-center justify-center gap-2 rounded-sm border px-5 py-3 text-sm font-semibold transition-all hover:bg-black/[0.025]"
+                style={{
+                  borderColor: GOLD_DARK,
+                  color: GOLD_DARK,
+                }}
+              >
+                Email AJT Enterprise
+              </a>
+            </div>
+
+            <p className="mt-5 text-xs leading-6 text-black/50">
+              Email: {EMAIL}
+            </p>
+
+            <p className="text-xs leading-6 text-black/50">
+              Website: {WEBSITE}
+            </p>
+          </div>
+        </div>
+      </>
+    ),
   },
 ]
 
 export default function PrivacyPolicyPage() {
   return (
-    <>
-      {/* ── Breadcrumb ── */}
-      <div className="bg-[#f5f4f0] border-b border-[#1a1a1a]/8">
-        <div className="max-w-6xl mx-auto px-6">
-          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
-        </div>
-      </div>
+    <main className="min-h-screen bg-white text-black">
+      <section
+        className="relative overflow-hidden"
+        style={{ backgroundColor: BG }}
+      >
+        <div className="absolute inset-0 opacity-30">
+          <div
+            className="absolute -right-24 -top-24 h-72 w-72 rounded-full blur-3xl"
+            style={{ backgroundColor: RED }}
+          />
 
-      {/* ── Hero ── */}
-      <section className="bg-[#0a0a0a]">
-        <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
-          <p className="text-[#e8a33d] text-xs font-bold tracking-[0.35em] uppercase mb-4">Legal</p>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-white/50 text-sm">
-            Last updated: June 2026 · Compliant with POPIA (Protection of Personal Information Act)
+          <div
+            className="absolute -bottom-32 -left-24 h-72 w-72 rounded-full blur-3xl"
+            style={{ backgroundColor: GOLD_DARK }}
+          />
+        </div>
+
+        <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mb-8">
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                { label: 'Privacy Policy' },
+              ]}
+            />
+          </div>
+
+          <div className="max-w-3xl">
+            <p
+              className="text-xs font-bold uppercase tracking-[0.28em]"
+              style={{ color: GOLD }}
+            >
+              AJT Enterprise
+            </p>
+
+            <h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Privacy Policy
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">
+              How AJT Enterprise collects, uses, stores and protects personal
+              information when you use our website or communicate with us.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/45">
+              <span>AJT Enterprise</span>
+              <span>Last updated: 8 September 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-black/[0.08] bg-[#faf9f7]">
+        <div className="mx-auto max-w-6xl px-5 py-5 sm:px-8">
+          <p className="text-sm leading-7 text-black/60">
+            Please read this Privacy Policy carefully to understand how AJT
+            Enterprise handles personal information.
           </p>
         </div>
       </section>
 
-      {/* ── Content ── */}
-      <section className="py-14 md:py-20 bg-[#f5f4f0]">
-        <div className="max-w-3xl mx-auto px-6">
-          <p className="text-[#1a1a1a]/70 text-base leading-relaxed mb-10 pb-10 border-b border-[#1a1a1a]/10">
-            At Madimetsa Logistics, we respect your privacy and are committed to
-            protecting the personal information you share with us. This policy explains what
-            information we collect, how we use it, and what rights you have under South African law.
-          </p>
+      <section className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="space-y-14">
+          {sections.map((section) => (
+            <article
+              key={section.number}
+              className="relative border-b border-black/[0.08] pb-14 last:border-b-0"
+            >
+              <div className="grid gap-6 sm:grid-cols-[72px_1fr]">
+                <div>
+                  <span
+                    className="text-xs font-black tracking-[0.2em]"
+                    style={{ color: RED }}
+                  >
+                    {section.number}
+                  </span>
+                </div>
 
-          <div className="space-y-10">
-            {sections.map((section) => (
-              <div key={section.heading}>
-                <h2 className="text-lg font-bold text-[#1a1a1a] mb-3">{section.heading}</h2>
-                <div className="w-8 h-0.5 bg-[#e8a33d] mb-4" />
-                <p className="text-[#1a1a1a]/65 text-sm leading-relaxed whitespace-pre-line">
-                  {section.body}
-                </p>
+                <div>
+                  <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">
+                    {section.title}
+                  </h2>
+
+                  <div className="mt-5 space-y-5 text-[15px] leading-8 text-black/68">
+                    {section.content}
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-          {/* Contact box */}
-          <div className="mt-14 p-6 bg-white border border-[#1a1a1a]/8">
-            <h2 className="font-bold text-[#1a1a1a] mb-2">Questions about this policy?</h2>
-            <p className="text-sm text-[#1a1a1a]/60 mb-4">
-              Contact us directly and we'll respond within 2 business days.
+      <section
+        className="border-t"
+        style={{
+          borderColor: 'rgba(0,0,0,0.08)',
+          backgroundColor: '#faf9f7',
+        }}
+      >
+        <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8">
+          <div
+            className="rounded-sm p-6 sm:p-8"
+            style={{
+              backgroundColor: BG,
+            }}
+          >
+            <p
+              className="text-xs font-bold uppercase tracking-[0.25em]"
+              style={{ color: GOLD }}
+            >
+              AJT Enterprise
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+
+            <h2 className="mt-3 text-2xl font-bold text-white">
+              Questions about your privacy?
+            </h2>
+
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-white/60">
+              Contact AJT Enterprise if you have a question about this Privacy
+              Policy or how we handle personal information.
+            </p>
+
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a
-                href="tel:0723089983"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#b91c1c] text-white font-semibold text-sm hover:bg-red-800 transition-colors"
+                href={`mailto:${EMAIL}`}
+                className="inline-flex items-center justify-center rounded-sm px-5 py-3 text-sm font-semibold text-black transition-all hover:brightness-110"
+                style={{
+                  backgroundColor: GOLD,
+                }}
               >
-                Call 072 308 9983
+                {EMAIL}
               </a>
+
               <a
-                href="mailto:info@madimetsalogistics.co.za"
-                className="inline-flex items-center justify-center px-5 py-2.5 border border-[#1a1a1a]/15 text-[#1a1a1a] font-semibold text-sm hover:border-[#e8a33d] hover:text-[#e8a33d] transition-colors"
+                href={`tel:${PHONE_TEL}`}
+                className="inline-flex items-center justify-center rounded-sm border px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-white/5"
+                style={{
+                  borderColor: RED_LIGHT,
+                }}
               >
-                info@madimetsalogistics.co.za
+                {PHONE_DISPLAY}
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Footer links ── */}
-      <section className="py-10 bg-white border-t border-[#1a1a1a]/8">
-        <div className="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row gap-4 text-sm">
-          <Link href="/terms" className="text-[#1a1a1a]/50 hover:text-[#e8a33d] transition-colors">
-            Terms &amp; Conditions
-          </Link>
-          <Link href="/contact" className="text-[#1a1a1a]/50 hover:text-[#e8a33d] transition-colors">
-            Contact Us
-          </Link>
-          <Link href="/" className="text-[#1a1a1a]/50 hover:text-[#e8a33d] transition-colors">
-            Back to Home
-          </Link>
-        </div>
-      </section>
+      <footer className="border-t border-black/[0.08] bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <p className="text-xs leading-6 text-black/45">
+            © {new Date().getFullYear()} AJT Enterprise. All rights reserved.
+          </p>
 
-      <div className="h-14 md:hidden" aria-hidden="true" />
-    </>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
+            <Link
+              href="/"
+              className="text-black/55 transition-colors hover:text-black"
+            >
+              Home
+            </Link>
+
+            <Link
+              href="/terms"
+              className="text-black/55 transition-colors hover:text-black"
+            >
+              Terms
+            </Link>
+
+            <Link
+              href="/privacy-policy"
+              className="transition-colors"
+              style={{ color: RED }}
+            >
+              Privacy Policy
+            </Link>
+
+            <Link
+              href="/contact"
+              className="text-black/55 transition-colors hover:text-black"
+            >
+              Contact
+            </Link>
+          </nav>
+        </div>
+      </footer>
+    </main>
   )
 }

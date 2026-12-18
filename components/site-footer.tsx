@@ -17,12 +17,20 @@ const services = [
 ]
 
 const areas = [
-  { name: 'Johannesburg', region: 'Gauteng' },
-  { name: 'Pretoria', region: 'Gauteng' },
-  { name: 'Sandton', region: 'Gauteng' },
-  { name: 'Centurion', region: 'Gauteng' },
-  { name: 'Polokwane', region: 'Limpopo' },
-  { name: 'Tzaneen', region: 'Limpopo' },
+  { name: 'Johannesburg', slug: 'johannesburg', region: 'Gauteng' },
+  { name: 'Pretoria', slug: 'pretoria', region: 'Gauteng' },
+  { name: 'Sandton', slug: 'sandton', region: 'Gauteng' },
+  { name: 'Centurion', slug: 'centurion', region: 'Gauteng' },
+  { name: 'Midrand', slug: 'midrand', region: 'Gauteng' },
+  { name: 'Randburg', slug: 'randburg', region: 'Gauteng' },
+  { name: 'Roodepoort', slug: 'roodepoort', region: 'Gauteng' },
+  { name: 'Vereeniging', slug: 'vereeniging', region: 'Gauteng' },
+  { name: 'Polokwane', slug: 'polokwane', region: 'Limpopo' },
+  { name: 'Tzaneen', slug: 'tzaneen', region: 'Limpopo' },
+  { name: 'Mokopane', slug: 'mokopane', region: 'Limpopo' },
+  { name: 'Thohoyandou', slug: 'thohoyandou', region: 'Limpopo' },
+  { name: 'Lephalale', slug: 'lephalale', region: 'Limpopo' },
+  { name: 'Bela-Bela', slug: 'bela-bela', region: 'Limpopo' },
 ]
 
 export default function SiteFooter() {
@@ -46,7 +54,7 @@ export default function SiteFooter() {
 
       {/* ── Main grid ── */}
       <div className="max-w-6xl mx-auto px-6 py-12 md:py-14">
-        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_0.9fr_1.3fr]">
 
           {/* Brand column */}
           <div>
@@ -168,19 +176,36 @@ export default function SiteFooter() {
               Areas We Serve
               <span className="flex-1 h-px" style={{ background: `${GOLD}33` }} />
             </h3>
-            <ul className="flex flex-col">
-              {areas.map((area) => (
-                <li key={area.name}>
-                  <span className="flex items-center gap-2 py-[7px] border-b border-white/[0.04] text-white/50 text-[12.5px]">
-                    <span className="w-1 h-1 shrink-0" style={{ background: `${GOLD}4d` }} />
-                    {area.name}
-                    <span className="text-white/25 text-[10px]">· {area.region}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="grid grid-cols-2 gap-x-4">
+              <ul className="flex flex-col">
+                {areas.slice(0, 7).map((area) => (
+                  <li key={area.name}>
+                    <Link
+                      href={`/shadeport-${area.slug}`}
+                      className="group flex items-center gap-2 py-[7px] border-b border-white/[0.04] transition-colors hover:text-white text-white/50 text-[12.5px]"
+                    >
+                      <span className="w-1 h-1 shrink-0 transition-colors" style={{ background: `${GOLD}4d` }} />
+                      {area.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <ul className="flex flex-col">
+                {areas.slice(7).map((area) => (
+                  <li key={area.name}>
+                    <Link
+                      href={`/shadeport-${area.slug}`}
+                      className="group flex items-center gap-2 py-[7px] border-b border-white/[0.04] transition-colors hover:text-white text-white/50 text-[12.5px]"
+                    >
+                      <span className="w-1 h-1 shrink-0 transition-colors" style={{ background: `${GOLD}4d` }} />
+                      {area.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <Link
-              href="/contact"
+              href="/areas"
               style={{ color: GOLD }}
               className="flex items-center gap-1.5 mt-3 text-[11px] font-bold tracking-[0.2em] uppercase hover:text-white transition-colors"
             >
