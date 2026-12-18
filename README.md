@@ -2,9 +2,7 @@
 
 Freight transport, warehousing, fleet management and cross-border logistics website built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**.
 
-Live site: [www.madimetsalogistics.co.za](https://www.madimetsalogistics.co.za)
-
----
+Live site: [www.---
 
 ## Tech Stack
 
